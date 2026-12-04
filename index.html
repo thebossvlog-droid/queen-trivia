@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queen Trivia — How Well Do You Know the Cougar Crusade?</title>
+<style>
+:root{--gold:#d4af37;--gold2:#f5d76e;--bg:#0d0a08;--surface:#1a140d;--ink:#f5efe2;--mut:#b8a888}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh;display:flex;justify-content:center}
+.wrap{width:100%;max-width:560px;padding:22px 18px 40px}
+h1{color:var(--gold);text-align:center;font-size:30px;margin:6px 0 2px;letter-spacing:.5px}
+.sub{text-align:center;color:var(--mut);margin:0 0 18px;font-style:italic}
+.card{background:var(--surface);border:1px solid #3a2f1c;border-radius:14px;padding:18px;margin:12px 0}
+.catgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.catbtn{background:#241c10;border:1px solid var(--gold);color:var(--gold2);border-radius:10px;padding:14px 8px;font-family:inherit;font-size:16px;cursor:pointer}
+.catbtn small{display:block;color:var(--mut);font-size:12px;margin-top:4px}
+.bigbtn{display:block;width:100%;background:var(--gold);color:#1a140d;border:0;border-radius:12px;padding:15px;font-family:inherit;font-size:18px;font-weight:bold;cursor:pointer;margin-top:10px}
+.ghostbtn{display:block;width:100%;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:12px;padding:12px;font-family:inherit;font-size:15px;cursor:pointer;margin-top:10px}
+.q{font-size:21px;line-height:1.4;margin:4px 0 14px}
+.opt{display:block;width:100%;text-align:left;background:#241c10;border:1px solid #4a3a1e;color:var(--ink);border-radius:10px;padding:13px 14px;font-family:inherit;font-size:17px;margin:8px 0;cursor:pointer}
+.opt:disabled{opacity:.75;cursor:default}
+.opt.right{background:#1d3a1d;border-color:#4caf50}
+.opt.wrong{background:#4a1717;border-color:#c0392b}
+.bar{height:8px;background:#241c10;border-radius:6px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--gold)}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:14px}
+.fact{color:var(--gold2);font-style:italic;margin-top:12px;line-height:1.45}
+input[type=text]{width:100%;padding:12px;border-radius:10px;border:1px solid #4a3a1e;background:#241c10;color:var(--ink);font-family:inherit;font-size:16px}
+.sharebox{word-break:break-all;background:#241c10;border:1px solid #4a3a1e;border-radius:10px;padding:10px;font-size:13px;color:var(--gold2);margin:10px 0}
+.small{color:var(--mut);font-size:13px;text-align:center;margin-top:14px;line-height:1.5}
+a{color:var(--gold2)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var Q=[
+/* THE BOSS */
+{c:"The Boss",q:"What is Jacob's TikTok handle for the big room?",a:["@bossvlogger","@bossvloggerson","@thebossvlogs","@cougarcrusade"],i:1,f:"The big room is @bossvloggerson — the night lives there."},
+{c:"The Boss",q:"What does Jacob call himself in the room — a king, or a fun comedian?",a:["A king, always","A fun comedian, a joker","A serious teacher","A silent host"],i:1,f:"He said it himself: he is NOT a king — he is a fun comedian, a joker."},
+{c:"The Boss",q:"What time does Jacob usually wake up?",a:["6 in the morning","Around 1 in the afternoon","Midnight","4 in the morning"],i:1,f:"Jacob wakes around 1pm, coffee, workout, then work — and the room lights up at night."},
+{c:"The Boss",q:"Which city does Jacob live in?",a:["Toronto","Vancouver","Edmonton","Calgary"],i:2,f:"Edmonton, Alberta — Riverbend Road, where the studio lives."},
+{c:"The Boss",q:"On the Dec 2–3 night, what did Jacob step away for — that made the whole room reboot?",a:["A phone call","Water","A snack","A nap"],i:1,f:"One water break, one minute later the show was back — bigger than before."},
+{c:"The Boss",q:"What game did Jacob build first for the room?",a:["Match Queens","Cougars vs Gooners","Queen Trivia","The Cougar Den"],i:1,f:"Cougars vs Gooners — smash the Gooners, answer the Queen Questions."},
+{c:"The Boss",q:"In a battle, when does Jacob say to hold the gifts?",a:["The first 10 seconds","The middle of the battle","The last 10 seconds","Never — throw them early"],i:2,f:"Hold for the last 10 seconds — that is when the snipes land."},
+{c:"The Boss",q:"What did Jacob do for a living before TikTok took over?",a:["He was a chef","He was a photographer","He was a teacher","He was a truck driver"],i:1,f:"Photographer by background — the eye behind every frame of the show."},
+{c:"The Boss",q:"In Episode 1, how many muscle-ups did the Cougars count Jacob up to?",a:["Three","Five","Ten","Twenty"],i:1,f:"One… two… five muscle-ups. Vix counted loudest."},
+{c:"The Boss",q:"What does Jacob call the women in his room?",a:["Fans","Queens","Followers","Viewers"],i:1,f:"Queens. Every one of them, every night."},
+/* THE QUEENS */
+{c:"The Queens",q:"Who was the #1 Queen on the night the raid came — Episode 10?",a:["Cheeky Peach","Vix","Shereen","Donna Barnett"],i:1,f:"Vix — the biggest of the night and the loudest voice in the room, all at once."},
+{c:"The Queens",q:"Who came straight from a 16-hour shift in Missouri and took the #1 spot?",a:["Vix","Donna Barnett","Jules","Tiffy"],i:1,f:"Donna Barnett — sixteen hours, then Galaxies and a crystal crown."},
+{c:"The Queens",q:"Who took the crown in Episode 6 — 'The Night Vixxen Took the Crown'?",a:["Vix","Cheeky Peach","Vixxen","Shereen"],i:2,f:"Ms Vixxen Sixx — a constant in the chat from the small hours straight through to the morning."},
+{c:"The Queens",q:"Who runs the room and holds the door while Jacob plays?",a:["Vix","Total Mess","Shereen","Karen"],i:1,f:"Total Mess — welcoming every woman by name, gloves and doubles called like a general."},
+{c:"The Queens",q:"Who was the most active commenter on the Dec 2–3 night?",a:["Vix","Karen","Jules","Cheeky Peach"],i:2,f:"Jules — the most active voice in the room that night, comment after comment."},
+{c:"The Queens",q:"Who is 'Wisco' in the room?",a:["Vix","Karen Krupp","Shereen","Tiffy"],i:1,f:"Karen Krupp — 'Wisco Girl' is her display name in the room."},
+{c:"The Queens",q:"Who was the #1 Queen on Dec 2–3 — Episode 9, 'The Night the Room Came Back'?",a:["Vix","Cheeky Peach","Shereen","Jules"],i:1,f:"Cheeky Peach — biggest of the opener, biggest of the whole night."},
+{c:"The Queens",q:"Who tells every new woman who walks in: 'you have all of us'?",a:["Vix","Total Mess","Shereen","Donna"],i:2,f:"Shereen — the most welcoming woman in the room."},
+{c:"The Queens",q:"Which Queen was in chemo and still showed up to cheer Jacob on?",a:["Shereen","Vix","Karen","Jules"],i:1,f:"Vix — in chemo, and still counting Jacob's muscle-ups loudest."},
+{c:"The Queens",q:"Who walked in during Episode 8 and asked 'Where do I sign up?'",a:["Minderella","Donna","Rosie","Mandy"],i:0,f:"Minderella — and the room pointed her home."},
+/* THE NIGHTS */
+{c:"The Nights",q:"What happened on the Dec 3–4 night — Episode 10?",a:["The power went out","A rival camp raided the room","Jacob fell asleep","The game crashed"],i:1,f:"Hundreds of chant-spam accounts flooded in — and the women held the room all show."},
+{c:"The Nights",q:"How high did the room peak on the raid night?",a:["140 people","149 people","328 people","90 people"],i:2,f:"328 — the biggest peak in weeks, and the room never broke."},
+{c:"The Nights",q:"After the water break on Dec 2–3, what did the room do?",a:["Everyone went to sleep","The show ended for the night","It rebooted — new session, same family","Jacob switched accounts"],i:2,f:"One minute later, a new session — and the room came back stronger, all the way to sunrise."},
+{c:"The Nights",q:"How long did Episode 3's night run?",a:["Three hours","Six hours","Ten hours and twenty-six minutes","All weekend"],i:2,f:"Ten hours and twenty-six minutes — and Shereen took her crown back."},
+{c:"The Nights",q:"What was Episode 1's peak — how many women strong?",a:["Fifty","Ninety","Thirty","Two hundred"],i:1,f:"'Nine hours. Ninety women strong at the peak. And one Queen who came back.'"},
+{c:"The Nights",q:"Which episode is 'The Night Donna Came Straight From Work'?",a:["Episode 5","Episode 7","Episode 9","Episode 3"],i:1,f:"Episode 7 — Donna's night, straight off a sixteen-hour shift."},
+{c:"The Nights",q:"Which episode is 'The Night the Raid Came'?",a:["Episode 8","Episode 9","Episode 10","Episode 6"],i:2,f:"Episode 10 — the night the rival camp came and the Queens stood their ground."},
+{c:"The Nights",q:"What did Total Mess do to the rival box guest on the raid night?",a:["Invited him to stay","Muted him mid-box","Sent him a gift","Ignored him"],i:1,f:"She held the door — and muted their man mid-box."},
+{c:"The Nights",q:"What did Vix do while the raiders flooded the chat?",a:["Left the room","Argued them down in the chat","Turned her camera off","Called the police"],i:1,f:"Vix argued them down while she played — a Queen defending her room."},
+{c:"The Nights",q:"In Episode 5, who ran the first live of the night — not Jacob?",a:["Vix","Total Mess","Cheeky Peach","Shereen"],i:1,f:"Total Mess ran that room — welcoming everybody by name, calling it like a scoreboard."},
+/* COUGAR CRUSADE */
+{c:"Cougar Crusade",q:"What is Jacob's community for women over 40 called?",a:["The Garden Club","Cougar Crusade","The Queens' Room","Bossvlogs"],i:1,f:"Cougar Crusade — a safe ride through a world of science, technology and sex."},
+{c:"Cougar Crusade",q:"What do the women call the men who come to troll the room?",a:["Trolls","Gooners","Haters","Boys"],i:1,f:"Gooners — and the game is Cougars vs Gooners."},
+{c:"Cougar Crusade",q:"What is the match-3 game called?",a:["Candy Crush","Match Queens","Queen Match","Cougar Crush"],i:1,f:"Match Queens — match three, crown the Queens, keep your daily streak."},
+{c:"Cougar Crusade",q:"What should a woman do so she never misses a live?",a:["Check TikTok every hour","Sign up for LIVE Alerts at cougarcrusade.com","Text Jacob","Follow the game page"],i:1,f:"One form, email and TikTok handle together — and the alert finds her the moment he goes live."},
+{c:"Cougar Crusade",q:"What is the name of Jacob's podcast?",a:["The Boss Show","Cougar Confessions","Live With Jacob","The Garden Hour"],i:1,f:"Cougar Confessions — 149 episodes, and counting."},
+{c:"Cougar Crusade",q:"In Episode 1, what does Jacob call the room when he opens the show?",a:["The Jungle","The Garden","The Den","The Palace"],i:1,f:"'Welcome to the Garden.' — the room's first home."},
+{c:"Cougar Crusade",q:"What do the women throw to help Jacob win a battle?",a:["Comments only","Gifts — roses, Galaxies, hearts","Nothing, they just watch","Reports"],i:1,f:"Gifts are the ammo — likes are points, gifts are heavy ammo."},
+{c:"Cougar Crusade",q:"Who runs the agency side of the business with Jacob?",a:["Vix","Total Mess","Shereen","Karen"],i:1,f:"Total Mess — Jacob recruits and teaches, she runs admin and operations."},
+{c:"Cougar Crusade",q:"What happens after every live, for the women who were in the room?",a:["Nothing","They get a personal story written from their night","They get a bill","They get muted"],i:1,f:"A short, gentle personal story — grounded only in what she actually said and did that night."},
+{c:"Cougar Crusade",q:"What is the golden rule of the stories?",a:["Always praise, never weird","Always count the gifts","Always name the Gooners","Always keep them short"],i:0,f:"Never weird, always praise — that is the tone law of every story."},
+/* BATTLE SCHOOL */
+{c:"Battle School",q:"In a battle, when do you hold your gifts?",a:["The first 10 seconds","The last 10 seconds","The middle","Whenever you feel like it"],i:1,f:"Hold for the last 10 seconds — snipes win battles."},
+{c:"Battle School",q:"What is a 'double' in a battle?",a:["Two gifts at once","A window where points count double","Two battles at once","A second account"],i:1,f:"Doubles — two times the points, called by Total Mess like a coach."},
+{c:"Battle School",q:"What does a glove do in a battle?",a:["Blocks the other side","Boosts the points in the window — aim bigger, no small points through it","Ends the battle","Mutes the chat"],i:1,f:"Glove in the last thirty — and no small points through the glove. Aim bigger."},
+{c:"Battle School",q:"What is a 'snipe'?",a:["A big gift in the final seconds","A comment in the chat","A report on a Gooner","A new follower"],i:0,f:"A snipe is the big gift that lands in the final seconds and steals the battle."},
+{c:"Battle School",q:"What wins a battle — one big gift early, or gifts together at the end?",a:["One big gift early","Gifts together at the end","Likes alone","Nothing — it is random"],i:1,f:"Together at the end. The room wins by playing together."},
+{c:"Battle School",q:"Who calls the doubles and the gloves in the room?",a:["Jacob","Total Mess","Vix","The game"],i:1,f:"Total Mess calls them — gloves, doubles, the scoreboard, all of it."},
+{c:"Battle School",q:"What do the Queens do when a Gooner shows up in the chat?",a:["They leave","They show him the door — together","They gift him","They ignore the room"],i:1,f:"Four Queens stood up at once in Episode 8 and showed her the door together."},
+{c:"Battle School",q:"What should a new woman do first, so she never misses a battle?",a:["Buy coins","Sign up for LIVE Alerts","Download the game","Follow Jacob's backup account"],i:1,f:"Sign up for the alerts — then stock up on coins before the battle, not during it."},
+{c:"Battle School",q:"What does Jacob teach the women to do with tiktok.com/coins?",a:["Spend them all at once","Stock up before battles so they are ready","Save them forever","Send them to Jacob directly"],i:1,f:"Stock up before the battle — a Queen is never caught empty-handed in the last ten seconds."},
+{c:"Battle School",q:"What is the room's battle cry when the points need to land together?",a:["DOUBLES NOW","GO HOME","SLEEP WELL","NEXT TIME"],i:0,f:"DOUBLES NOW — called like a coach, answered like a team."}
+];
+var app=document.getElementById('app');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(cat,n){var pool=Q.map(function(q,i){return i}).filter(function(i){return !cat||Q[i].c===cat});shuffle(pool);return pool.slice(0,n)}
+function home(){
+  var s='<h1>👑 Queen Trivia</h1><p class="sub">How well do you know the Cougar Crusade?</p>';
+  s+='<div class="card"><p style="margin-top:0">Ten questions. Real nights, real Queens, real moments — nothing invented. Pick a category, or play them all.</p><div class="catgrid">';
+  var cats=["The Boss","The Queens","The Nights","Cougar Crusade","Battle School"];
+  cats.forEach(function(c){s+='<button class="catbtn" onclick="startRound(\''+c+'\')">'+c+'<small>10 questions</small></button>'});
+  s+='</div><button class="bigbtn" onclick="startRound(null)">Play them all — mixed</button>';
+  var streak=localStorage.getItem('qt_streak')||'0';
+  s+='<p class="small">Your daily streak: <b style="color:var(--gold)">'+streak+' night'+(streak=='1'?'':'s')+'</b> · Questions grow every night from the live.<br>Play the night you were in: <a href="https://www.cougarcrusade.com/games">cougarcrusade.com/games</a></p></div>';
+  app.innerHTML=s;
+}
+var round={ids:[],i:0,score:0,duel:null};
+function startRound(cat){
+  var duel=null;
+  if(location.hash.indexOf('#duel=')===0){try{duel=JSON.parse(atob(location.hash.slice(6)))}catch(e){duel=null}}
+  round={ids:duel?duel.q:pick(cat,10),i:0,score:0,duel:duel};
+  showQ();
+}
+function showQ(){
+  var idx=round.ids[round.i],q=Q[idx];
+  var s='<div class="meta"><span>'+(round.i+1)+' of 10 · '+esc(q.c)+'</span><span>Score: '+round.score+'</span></div>';
+  s+='<div class="bar"><i style="width:'+(round.i*10)+'%"></i></div>';
+  s+='<div class="card"><p class="q">'+esc(q.q)+'</p>';
+  q.a.forEach(function(opt,i){s+='<button class="opt" onclick="answer('+i+',this)">'+esc(opt)+'</button>'});
+  s+='<div id="fact"></div></div>';
+  app.innerHTML=s;
+}
+function answer(i,btn){
+  var idx=round.ids[round.i],q=Q[idx];
+  var btns=document.querySelectorAll('.opt');
+  btns.forEach(function(b){b.disabled=true});
+  if(i===q.i){round.score++;btn.classList.add('right')}else{btn.classList.add('wrong');btns[q.i].classList.add('right')}
+  document.getElementById('fact').innerHTML='<p class="fact">'+esc(q.f)+'</p><button class="bigbtn" onclick="nextQ()">Next →</button>';
+}
+function nextQ(){
+  round.i++;
+  if(round.i>=10){endRound()}else{showQ()}
+}
+function endRound(){
+  var streak=parseInt(localStorage.getItem('qt_streak')||'0')+1;
+  localStorage.setItem('qt_streak',streak);
+  var title=round.score===10?'👑 PERFECT — a true Queen of the room':round.score>=7?'👑 Queen material':round.score>=4?'A Cougar in training':'A Cub Scout — come back tonight';
+  var s='<h1>'+title+'</h1><p class="sub">You scored '+round.score+' out of 10</p><div class="card">';
+  if(round.duel){
+    var d=round.duel;
+    var win=round.score>d.s;
+    s+='<p style="font-size:19px">'+(win?'You beat '+esc(d.n)+'! 👑':round.score===d.s?'A tie with '+esc(d.n)+' — rematch!':' '+esc(d.n)+' beat you this time — rematch?')+'</p>';
+    s+='<p>'+esc(d.n)+' scored '+d.s+' out of 10 on the same questions.</p>';
+  }else{
+    s+='<p>Think your friend knows the room better? Challenge her — she plays the SAME 10 questions, and the winner takes the crown.</p>';
+    s+='<input type="text" id="cname" placeholder="Your name, Queen" maxlength="30">';
+    s+='<button class="bigbtn" onclick="makeLink()">Make my challenge link</button><div id="linkbox"></div>';
+  }
+  s+='<button class="ghostbtn" onclick="home()">Play again</button>';
+  s+='<p class="small">Your streak is now '+streak+' night'+(streak==1?'':'s')+'.<br>More games: <a href="https://www.cougarcrusade.com/games">cougarcrusade.com/games</a></p></div>';
+  app.innerHTML=s;
+  history.replaceState(null,'',location.pathname);
+}
+function makeLink(){
+  var name=document.getElementById('cname').value.trim()||'A Queen';
+  var payload=btoa(JSON.stringify({q:round.ids,n:name,s:round.score}));
+  var url=location.origin+location.pathname+'#duel='+payload;
+  var box=document.getElementById('linkbox');
+  box.innerHTML='<div class="sharebox">'+esc(url)+'</div><button class="ghostbtn" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+url.replace(/'/g,"\\'")+'\');this.textContent=\'Copied — send it to her!\'">Copy the link</button>';
+}
+if(location.hash.indexOf('#duel=')===0){
+  app.innerHTML='<h1>👑 Queen Trivia</h1><p class="sub">You have been challenged — same 10 questions, winner takes the crown.</p><div class="card"><button class="bigbtn" onclick="startRound(null)">Accept the challenge</button></div>';
+}else{home()}
+</script>
+</body>
+</html>
